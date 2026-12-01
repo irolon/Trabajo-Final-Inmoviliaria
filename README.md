@@ -1,6 +1,6 @@
 # Inmobiliaria — Trabajo Final
 
-Sistema web para una inmobiliaria: ABM de propiedades, login con roles, consultas de clientes y pagina de la inmoviliaria.
+Sistema web para una inmobiliaria: ABM de propiedades, login con roles, consultas de clientes y pagina con la info de la inmobiliaria.
 
 Final integrador de **Programación Avanzada** y **Producción Web**.
 
