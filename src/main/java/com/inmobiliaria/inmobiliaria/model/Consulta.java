@@ -38,6 +38,7 @@ public class Consulta {
     @JoinColumn(name = "propiedad_id")
     private Propiedad propiedad;
 
+
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
