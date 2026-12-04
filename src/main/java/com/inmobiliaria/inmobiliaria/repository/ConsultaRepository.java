@@ -10,4 +10,5 @@ public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
 
     List<Consulta> findByUsuario(Usuario usuario);
 
+    boolean existsByPropiedadId(Long id);
 }
