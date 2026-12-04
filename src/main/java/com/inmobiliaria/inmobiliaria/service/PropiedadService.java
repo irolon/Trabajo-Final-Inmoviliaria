@@ -21,6 +21,13 @@ public class PropiedadService {
         return propiedadRepository.findAll();
     }
 
+    public List<Propiedad> listarDisponibles() {
+        return propiedadRepository.findByDisponibleTrue();
+    }
+
+    public List<Propiedad> listarDestacadas() {
+        return propiedadRepository.findTop3ByDisponibleTrueOrderByIdDesc();
+    }
 
     public Propiedad buscarPorId(Long id) {
         return propiedadRepository.findById(id).orElse(null);
