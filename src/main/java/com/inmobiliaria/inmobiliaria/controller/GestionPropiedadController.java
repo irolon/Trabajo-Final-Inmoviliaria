@@ -10,6 +10,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/gestion/propiedades")
 public class GestionPropiedadController {
@@ -18,8 +20,13 @@ public class GestionPropiedadController {
     private PropiedadService propiedadService;
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("propiedades", propiedadService.listarTodas());
+    public String listar(@RequestParam(defaultValue = "0") int page, Model model) {
+        List<Propiedad> propiedades = propiedadService.listarTodas(page);
+        List<Propiedad> siguientes = propiedadService.listarTodas(page + 1);
+
+        model.addAttribute("propiedades", propiedades);
+        model.addAttribute("page", page);
+        model.addAttribute("haySiguiente", !siguientes.isEmpty());
         return "gestion/propiedades";
     }
 

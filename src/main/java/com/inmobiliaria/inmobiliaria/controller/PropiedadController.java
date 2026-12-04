@@ -1,19 +1,24 @@
 package com.inmobiliaria.inmobiliaria.controller;
 
+import com.inmobiliaria.inmobiliaria.model.Operacion;
 import com.inmobiliaria.inmobiliaria.model.Propiedad;
+import com.inmobiliaria.inmobiliaria.model.TipoPropiedad;
 import com.inmobiliaria.inmobiliaria.service.PropiedadService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 public class PropiedadController {
 
     @Autowired
     private PropiedadService propiedadService;
-    
+
     @GetMapping("/")
     public String inicio(Model model) {
         model.addAttribute("propiedades", propiedadService.listarDestacadas());
@@ -21,8 +26,20 @@ public class PropiedadController {
     }
 
     @GetMapping("/propiedades")
-    public String catalogo(Model model) {
-        model.addAttribute("propiedades", propiedadService.listarDisponibles());
+    public String catalogo(@RequestParam(required = false) Operacion operacion,
+                           @RequestParam(required = false) TipoPropiedad tipo,
+                           @RequestParam(defaultValue = "0") int page,
+                           Model model) {
+        List<Propiedad> propiedades = propiedadService.listarDisponibles(operacion, tipo, page);
+        List<Propiedad> siguientes = propiedadService.listarDisponibles(operacion, tipo, page + 1);
+
+        model.addAttribute("propiedades", propiedades);
+        model.addAttribute("page", page);
+        model.addAttribute("haySiguiente", !siguientes.isEmpty());
+
+        // Para que los filtros se mantengan al cambiar de página
+        model.addAttribute("operacion", operacion);
+        model.addAttribute("tipo", tipo);
         return "propiedades";
     }
 
