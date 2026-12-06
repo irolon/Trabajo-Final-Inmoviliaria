@@ -1,5 +1,6 @@
 package com.inmobiliaria.inmobiliaria.controller;
 
+import com.inmobiliaria.inmobiliaria.model.Consulta;
 import com.inmobiliaria.inmobiliaria.model.Operacion;
 import com.inmobiliaria.inmobiliaria.model.Propiedad;
 import com.inmobiliaria.inmobiliaria.model.TipoPropiedad;
@@ -59,6 +60,9 @@ public class PropiedadController {
         }
 
         model.addAttribute("propiedad", propiedad);
+
+        // Para el formulario de consulta
+        model.addAttribute("consulta", new Consulta());
         return "propiedad";
     }
 }
