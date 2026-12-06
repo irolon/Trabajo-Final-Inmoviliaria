@@ -11,6 +11,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UsuarioService implements UserDetailsService {
 
@@ -41,9 +43,38 @@ public class UsuarioService implements UserDetailsService {
         return usuarioRepository.findByUsername(username);
     }
 
-
     public void registrarCliente(String username, String password) {
         Usuario usuario = new Usuario(username, passwordEncoder.encode(password), Rol.CLIENTE);
+        usuarioRepository.save(usuario);
+    }
+
+    public List<Usuario> listarTodos() {
+        return usuarioRepository.findAll();
+    }
+
+    public Usuario buscarPorId(Long id) {
+        return usuarioRepository.findById(id).orElse(null);
+    }
+
+    // El admin crea un usuario con cualquier rol
+    public void crearUsuario(String username, String password, Rol rol) {
+        Usuario usuario = new Usuario(username, passwordEncoder.encode(password), rol);
+        usuarioRepository.save(usuario);
+    }
+
+    public void editarUsuario(Usuario usuario, String username, String password, Rol rol) {
+        usuario.setUsername(username);
+        usuario.setRol(rol);
+
+        if (!password.isBlank()) {
+            usuario.setPassword(passwordEncoder.encode(password));
+        }
+
+        usuarioRepository.save(usuario);
+    }
+
+    public void cambiarEstado(Usuario usuario) {
+        usuario.setActivo(!usuario.isActivo());
         usuarioRepository.save(usuario);
     }
 }
