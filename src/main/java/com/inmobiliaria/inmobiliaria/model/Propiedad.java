@@ -29,6 +29,7 @@ public class Propiedad {
 
     @NotNull(message = "El precio es obligatorio")
     @Positive(message = "El precio tiene que ser mayor a 0")
+    @Digits(integer = 13, fraction = 2, message = "El precio puede tener hasta 13 cifras y 2 decimales")
     @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal precio;
 

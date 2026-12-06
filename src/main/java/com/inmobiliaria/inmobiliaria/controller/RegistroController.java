@@ -24,6 +24,7 @@ public class RegistroController {
     @PostMapping("/registro")
     public String registrar(@RequestParam String username, @RequestParam String password, Model model) {
         String error = null;
+        username = username.trim();
 
         if (username.isBlank() || username.length() > 50) {
             error = "El usuario es obligatorio y puede tener hasta 50 caracteres";

@@ -30,6 +30,12 @@ public class PropiedadController {
                            @RequestParam(required = false) TipoPropiedad tipo,
                            @RequestParam(defaultValue = "0") int page,
                            Model model) {
+
+        // Muestra la primera pagina si es invalida
+        if (page < 0 || page > 1000) {
+            page = 0;
+        }
+
         List<Propiedad> propiedades = propiedadService.listarDisponibles(operacion, tipo, page);
         List<Propiedad> siguientes = propiedadService.listarDisponibles(operacion, tipo, page + 1);
 
@@ -37,12 +43,12 @@ public class PropiedadController {
         model.addAttribute("page", page);
         model.addAttribute("haySiguiente", !siguientes.isEmpty());
 
-        // Para que los filtros se mantengan al cambiar de página
+
+        // Para que los filtros se mantengan
         model.addAttribute("operacion", operacion);
         model.addAttribute("tipo", tipo);
         return "propiedades";
     }
-
 
     @GetMapping("/propiedades/{id}")
     public String ficha(@PathVariable Long id, Model model) {
