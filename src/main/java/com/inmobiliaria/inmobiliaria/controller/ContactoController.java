@@ -27,7 +27,7 @@ public class ContactoController {
         model.addAttribute("consulta", new Consulta());
         return "contacto";
     }
-    
+
     @PostMapping("/contacto")
     public String enviar(@Valid @ModelAttribute("consulta") Consulta consulta,
                          BindingResult resultado,
