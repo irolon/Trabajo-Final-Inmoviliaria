@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Propiedad')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <div class="ficha">
+            <img th:if="${propiedad.foto != null}" th:src="@{/fotos/{nombre}(nombre=${propiedad.foto})}" alt="Foto de la propiedad">
+
+            <h1 th:text="${propiedad.direccion}"></h1>
+            <p th:text="${propiedad.tipo + ' en ' + propiedad.operacion}"></p>
+            <p class="precio" th:text="${propiedad.moneda + ' ' + #numbers.formatDecimal(propiedad.precio, 1, 'POINT', 0, 'COMMA')}"></p>
+
+            <!-- Estos datos no son obligatorios, solo se muestran si están cargados -->
+            <p th:if="${propiedad.ambientes != null}" th:text="'Ambientes: ' + ${propiedad.ambientes}"></p>
+            <p th:if="${propiedad.metrosCuadrados != null}" th:text="'Metros cuadrados: ' + ${propiedad.metrosCuadrados}"></p>
+            <p th:if="${propiedad.descripcion != null}" th:text="${propiedad.descripcion}"></p>
+        </div>
+
+        <p><a th:href="@{/propiedades}">Volver a las propiedades</a></p>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>

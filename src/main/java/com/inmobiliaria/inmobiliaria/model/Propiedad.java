@@ -51,6 +51,8 @@ public class Propiedad {
     @Column(nullable = false)
     private boolean disponible = true;
 
+    private String foto;
+
     public Propiedad() {
     }
 
@@ -144,5 +146,13 @@ public class Propiedad {
 
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
     }
 }

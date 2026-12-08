@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Propiedades')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Propiedades</h1>
+
+        <p th:if="${propiedades.isEmpty()}">No hay propiedades para mostrar.</p>
+
+        <div class="propiedades">
+            <div class="tarjeta" th:each="p : ${propiedades}">
+                <img th:if="${p.foto != null}" th:src="@{/fotos/{nombre}(nombre=${p.foto})}" alt="Foto de la propiedad">
+                <div class="sin-foto" th:if="${p.foto == null}">Sin foto</div>
+
+                <h3 th:text="${p.direccion}"></h3>
+                <p th:text="${p.tipo + ' en ' + p.operacion}"></p>
+                <p class="precio" th:text="${p.moneda + ' ' + #numbers.formatDecimal(p.precio, 1, 'POINT', 0, 'COMMA')}"></p>
+                <a th:href="@{/propiedades/{id}(id=${p.id})}">Ver más</a>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>

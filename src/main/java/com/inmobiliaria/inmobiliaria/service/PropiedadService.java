@@ -10,7 +10,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 
 @Service
@@ -27,7 +33,7 @@ public class PropiedadService {
         return propiedadRepository.findAll(pageable).getContent();
     }
 
-    // Para el catálogo, 6 por página. Los filtros que vienen en null no se usan
+    // Para el catalogo, 6 por pagina
     public List<Propiedad> listarDisponibles(Operacion operacion, TipoPropiedad tipo, int page) {
         Pageable pageable = PageRequest.of(page, 6, Sort.by("id").descending());
 
@@ -53,6 +59,16 @@ public class PropiedadService {
 
     public void guardar(Propiedad propiedad) {
         propiedadRepository.save(propiedad);
+    }
+
+    public String guardarFoto(MultipartFile archivo) throws IOException {
+        String nombre = archivo.getOriginalFilename();
+
+        Path carpeta = Paths.get("subidas/fotos");
+        Files.createDirectories(carpeta);
+
+        Files.copy(archivo.getInputStream(), carpeta.resolve(nombre), StandardCopyOption.REPLACE_EXISTING);
+        return nombre;
     }
 
     public boolean eliminar(Long id) {
