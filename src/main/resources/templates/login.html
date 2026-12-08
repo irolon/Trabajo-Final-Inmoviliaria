@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Ingresar')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Ingresar</h1>
+
+        <p class="error" th:if="${param.error}">Usuario o contraseña incorrectos</p>
+
+        <form class="formulario" th:action="@{/login}" method="post">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <p>¿No tenés cuenta? <a th:href="@{/registro}">Registrate</a></p>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>
