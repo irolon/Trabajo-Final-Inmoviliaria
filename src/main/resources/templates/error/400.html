@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Error</title>
-</head>
-    <body>
+<head th:replace="~{plantilla :: head('Error')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+    <main>
         <h1>Hubo un problema</h1>
         <p th:text="${mensaje}"></p>
         <a th:href="@{/}">Volver al inicio</a>
-    </body>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+</body>
 </html>
