@@ -246,6 +246,10 @@ footer {
     color: #1f618d;
 }
 
+.exito {
+    color: #1e8449;
+}
+
 @media (max-width: 600px) {
     header {
         display: block;

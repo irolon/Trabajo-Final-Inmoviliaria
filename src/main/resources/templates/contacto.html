@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Contacto')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Contacto</h1>
+
+        <p>¿Tenés alguna duda o querés que te asesoremos? Dejanos tu mensaje y te respondemos por email.</p>
+
+        <p class="exito" th:if="${enviado}" th:text="${enviado}"></p>
+
+        <ul class="error" th:if="${errores != null}">
+            <li th:each="e : ${errores}" th:text="${e}"></li>
+        </ul>
+
+        <form class="formulario" th:action="@{/contacto}" th:object="${consulta}" method="post">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" th:field="*{nombre}" maxlength="100" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" maxlength="100" required>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" th:field="*{mensaje}" rows="5" maxlength="1000" required></textarea>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>

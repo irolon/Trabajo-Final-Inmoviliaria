@@ -11,7 +11,7 @@
         <p class="error" th:if="${error}" th:text="${error}"></p>
 
         <form class="formulario" th:action="@{/admin/usuarios/guardar}" th:object="${usuario}" method="post">
-            
+
             <input type="hidden" th:field="*{id}">
 
             <label for="username">Usuario</label>
