@@ -162,6 +162,72 @@ footer {
     object-fit: cover;
 }
 
+
+.boton {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 4px;
+    background-color: #1f618d;
+    color: white;
+    text-decoration: none;
+}
+
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.tabla th, .tabla td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.tabla th {
+    background-color: #1f618d;
+    color: white;
+}
+
+.tabla form {
+    display: inline;
+    margin-left: 10px;
+}
+
+.tabla button {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #c0392b;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+.formulario select, .formulario textarea {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.formulario textarea {
+    max-width: 500px;
+}
+
+.formulario input[type="checkbox"] {
+    display: inline;
+    width: auto;
+}
+
+.foto-actual {
+    display: block;
+    width: 200px;
+    margin-top: 5px;
+}
+
 @media (max-width: 600px) {
     header {
         display: block;
@@ -179,5 +245,10 @@ footer {
 
     nav button {
         margin: 10px 0 0 0;
+    }
+
+    .tabla {
+        display: block;
+        overflow-x: auto;
     }
 }
