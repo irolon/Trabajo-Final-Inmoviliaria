@@ -6,7 +6,7 @@
     <header th:replace="~{plantilla :: header}"></header>
     <main>
         <h1>Hubo un problema</h1>
-        <p th:text="${mensaje}"></p>
+        <p th:text="${mensaje != null ? mensaje : 'No se pudo mostrar la pagina que buscabas'}"></p>
         <a th:href="@{/}">Volver al inicio</a>
     </main>
 

@@ -17,20 +17,20 @@ public class ManejadorErrores {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String datoInvalido(Model model) {
         model.addAttribute("mensaje", "El dato ingresado no es valido");
-        return "error/400";
+        return "error";
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String faltaDato(Model model) {
         model.addAttribute("mensaje", "Faltan completar datos del formulario");
-        return "error/400";
+        return "error";
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String metodoInvalido(Model model) {
         model.addAttribute("mensaje", "No se puede entrar a esa direccion");
-        return "error/400";
+        return "error";
     }
 }
