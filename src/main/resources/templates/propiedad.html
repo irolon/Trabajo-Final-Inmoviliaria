@@ -1,28 +1,54 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{plantilla :: head('Propiedad')}"></head>
 <body>
 
-    <header th:replace="~{plantilla :: header}"></header>
+<header th:replace="~{plantilla :: header}"></header>
 
-    <main>
-        <div class="ficha">
-            <img th:if="${propiedad.foto != null}" th:src="@{/fotos/{nombre}(nombre=${propiedad.foto})}" alt="Foto de la propiedad">
+<main>
+    <div class="ficha">
+        <img th:if="${propiedad.foto != null}" th:src="@{/fotos/{nombre}(nombre=${propiedad.foto})}" alt="Foto de la propiedad">
 
-            <h1 th:text="${propiedad.direccion}"></h1>
-            <p th:text="${propiedad.tipo + ' en ' + propiedad.operacion}"></p>
-            <p class="precio" th:text="${propiedad.moneda + ' ' + #numbers.formatDecimal(propiedad.precio, 1, 'POINT', 0, 'COMMA')}"></p>
+        <h1 th:text="${propiedad.direccion}"></h1>
+        <p th:text="${propiedad.tipo + ' en ' + propiedad.operacion}"></p>
+        <p class="precio" th:text="${propiedad.moneda + ' ' + #numbers.formatDecimal(propiedad.precio, 1, 'POINT', 0, 'COMMA')}"></p>
+        <p th:if="${propiedad.ambientes != null}" th:text="'Ambientes: ' + ${propiedad.ambientes}"></p>
+        <p th:if="${propiedad.metrosCuadrados != null}" th:text="'Metros cuadrados: ' + ${propiedad.metrosCuadrados}"></p>
+        <p th:if="${propiedad.descripcion != null}" th:text="${propiedad.descripcion}"></p>
+    </div>
 
-            <!-- Estos datos no son obligatorios, solo se muestran si están cargados -->
-            <p th:if="${propiedad.ambientes != null}" th:text="'Ambientes: ' + ${propiedad.ambientes}"></p>
-            <p th:if="${propiedad.metrosCuadrados != null}" th:text="'Metros cuadrados: ' + ${propiedad.metrosCuadrados}"></p>
-            <p th:if="${propiedad.descripcion != null}" th:text="${propiedad.descripcion}"></p>
-        </div>
+    <!-- Solo el cliente puede consultar -->
+    <div sec:authorize="hasRole('CLIENTE')">
+        <h2>Consultar por esta propiedad</h2>
 
-        <p><a th:href="@{/propiedades}">Volver a las propiedades</a></p>
-    </main>
+        <ul class="error" th:if="${errores != null}">
+            <li th:each="e : ${errores}" th:text="${e}"></li>
+        </ul>
 
-    <footer th:replace="~{plantilla :: footer}"></footer>
+        <form class="formulario" th:action="@{/propiedades/{id}/consultar(id=${propiedad.id})}"
+              th:object="${consulta}" method="post">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" th:field="*{nombre}" maxlength="100" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" maxlength="100" required>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" th:field="*{mensaje}" rows="5" maxlength="1000" required></textarea>
+
+            <button type="submit">Enviar consulta</button>
+        </form>
+    </div>
+
+    <p sec:authorize="isAnonymous()">
+        Para consultar por esta propiedad tenés que <a th:href="@{/login}">ingresar</a>
+        o <a th:href="@{/registro}">registrarte</a>.
+    </p>
+
+    <p><a th:href="@{/propiedades}">Volver a las propiedades</a></p>
+</main>
+
+<footer th:replace="~{plantilla :: footer}"></footer>
 
 </body>
 </html>

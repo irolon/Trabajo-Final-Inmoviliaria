@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{plantilla :: head('Consultas')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Consultas</h1>
+
+        <p th:if="${consultas.isEmpty()}">Todavía no hay consultas.</p>
+
+        <table class="tabla" th:if="${!consultas.isEmpty()}">
+            <tr>
+                <th>Fecha</th>
+                <th>Propiedad</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Mensaje</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            <tr th:each="c : ${consultas}">
+                <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                <!-- Las que vienen del formulario de contacto no tienen propiedad -->
+                <td th:text="${c.propiedad != null ? c.propiedad.direccion : 'Contacto general'}"></td>
+                <td th:text="${c.nombre}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.mensaje}"></td>
+                <td th:text="${c.respondida ? 'Respondida' : 'Pendiente'}"></td>
+                <td>
+                    <form th:if="${!c.respondida}" th:action="@{/gestion/consultas/responder/{id}(id=${c.id})}" method="post">
+                        <button class="responder" type="submit">Marcar respondida</button>
+                    </form>
+
+                    <!-- Eliminar solo lo ve el admin -->
+                    <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/consultas/eliminar/{id}(id=${c.id})}" method="post"
+                          onsubmit="return confirm('¿Seguro que queres eliminar esta consulta?')">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>

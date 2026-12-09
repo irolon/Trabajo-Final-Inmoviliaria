@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Mis consultas')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Mis consultas</h1>
+
+        <p th:if="${consultas.isEmpty()}">Todavía no hiciste ninguna consulta.</p>
+
+        <table class="tabla" th:if="${!consultas.isEmpty()}">
+            <tr>
+                <th>Fecha</th>
+                <th>Propiedad</th>
+                <th>Mensaje</th>
+                <th>Estado</th>
+            </tr>
+            <tr th:each="c : ${consultas}">
+                <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${c.propiedad.direccion}"></td>
+                <td th:text="${c.mensaje}"></td>
+                <td th:text="${c.respondida ? 'Respondida' : 'Pendiente'}"></td>
+            </tr>
+        </table>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>
