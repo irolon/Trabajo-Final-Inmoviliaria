@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Usuarios')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1>Usuarios</h1>
+
+        <p><a class="boton" th:href="@{/admin/usuarios/nuevo}">Nuevo usuario</a></p>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <table class="tabla">
+            <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.rol}"></td>
+                <td th:text="${u.activo ? 'Activo' : 'Inactivo'}"></td>
+                <td>
+                    <a th:href="@{/admin/usuarios/editar/{id}(id=${u.id})}">Editar</a>
+
+                    <form th:action="@{/admin/usuarios/estado/{id}(id=${u.id})}" method="post">
+                        <button type="submit" th:text="${u.activo ? 'Desactivar' : 'Activar'}"></button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>

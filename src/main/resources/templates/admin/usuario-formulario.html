@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Usuario')}"></head>
+<body>
+
+    <header th:replace="~{plantilla :: header}"></header>
+
+    <main>
+        <h1 th:text="${usuario.id == null ? 'Nuevo usuario' : 'Editar usuario'}"></h1>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <form class="formulario" th:action="@{/admin/usuarios/guardar}" th:object="${usuario}" method="post">
+            
+            <input type="hidden" th:field="*{id}">
+
+            <label for="username">Usuario</label>
+            <input type="text" id="username" th:field="*{username}" maxlength="50" required>
+
+            <label for="password">Contraseña (entre 6 y 30 caracteres)</label>
+            <input type="password" id="password" name="password" minlength="6" maxlength="30"
+                   th:required="${usuario.id == null}">
+            <p th:if="${usuario.id != null}">Si la dejás vacía queda la contraseña que tenía.</p>
+
+            <label for="rol">Rol</label>
+            <select id="rol" th:field="*{rol}" required>
+                <option value="">Elegí una opción</option>
+                <option th:each="r : ${T(com.inmobiliaria.inmobiliaria.model.Rol).values()}"
+                        th:value="${r}" th:text="${r}"></option>
+            </select>
+
+            <button type="submit">Guardar</button>
+        </form>
+
+        <p><a th:href="@{/admin/usuarios}">Volver</a></p>
+    </main>
+
+    <footer th:replace="~{plantilla :: footer}"></footer>
+
+</body>
+</html>
