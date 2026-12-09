@@ -3,68 +3,72 @@
 <head th:replace="~{plantilla :: head('Propiedad')}"></head>
 <body>
 
-    <header th:replace="~{plantilla :: header}"></header>
+<header th:replace="~{plantilla :: header}"></header>
 
-    <main>
-        <h1 th:text="${propiedad.id == null ? 'Nueva propiedad' : 'Editar propiedad'}"></h1>
+<main>
+    <h1 th:text="${propiedad.id == null ? 'Nueva propiedad' : 'Editar propiedad'}"></h1>
+    
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores}" th:text="${e}"></li>
+    </ul>
 
-        <form class="formulario" th:action="@{/gestion/propiedades/guardar}" th:object="${propiedad}"
-              method="post" enctype="multipart/form-data">
+    <form class="formulario" th:action="@{/gestion/propiedades/guardar}" th:object="${propiedad}"
+          method="post" enctype="multipart/form-data">
 
-            <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{id}">
 
-            <label for="direccion">Dirección</label>
-            <input type="text" id="direccion" th:field="*{direccion}" required>
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" th:field="*{direccion}" required>
 
-            <label for="tipo">Tipo</label>
-            <select id="tipo" th:field="*{tipo}" required>
-                <option value="">Elegí una opción</option>
-                <option th:each="t : ${T(com.inmobiliaria.inmobiliaria.model.TipoPropiedad).values()}"
-                        th:value="${t}" th:text="${t}"></option>
-            </select>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" th:field="*{tipo}" required>
+            <option value="">Elegí una opción</option>
+            <option th:each="t : ${T(com.inmobiliaria.inmobiliaria.model.TipoPropiedad).values()}"
+                    th:value="${t}" th:text="${t}"></option>
+        </select>
 
-            <label for="operacion">Operación</label>
-            <select id="operacion" th:field="*{operacion}" required>
-                <option value="">Elegí una opción</option>
-                <option th:each="o : ${T(com.inmobiliaria.inmobiliaria.model.Operacion).values()}"
-                        th:value="${o}" th:text="${o}"></option>
-            </select>
+        <label for="operacion">Operación</label>
+        <select id="operacion" th:field="*{operacion}" required>
+            <option value="">Elegí una opción</option>
+            <option th:each="o : ${T(com.inmobiliaria.inmobiliaria.model.Operacion).values()}"
+                    th:value="${o}" th:text="${o}"></option>
+        </select>
 
-            <label for="precio">Precio</label>
-            <input type="number" id="precio" th:field="*{precio}" step="0.01" required>
+        <label for="precio">Precio</label>
+        <input type="number" id="precio" th:field="*{precio}" step="0.01" required>
 
-            <label for="moneda">Moneda</label>
-            <select id="moneda" th:field="*{moneda}" required>
-                <option value="">Elegí una opción</option>
-                <option th:each="m : ${T(com.inmobiliaria.inmobiliaria.model.Moneda).values()}"
-                        th:value="${m}" th:text="${m}"></option>
-            </select>
+        <label for="moneda">Moneda</label>
+        <select id="moneda" th:field="*{moneda}" required>
+            <option value="">Elegí una opción</option>
+            <option th:each="m : ${T(com.inmobiliaria.inmobiliaria.model.Moneda).values()}"
+                    th:value="${m}" th:text="${m}"></option>
+        </select>
 
-            <label for="ambientes">Ambientes</label>
-            <input type="number" id="ambientes" th:field="*{ambientes}">
+        <label for="ambientes">Ambientes</label>
+        <input type="number" id="ambientes" th:field="*{ambientes}">
 
-            <label for="metrosCuadrados">Metros cuadrados</label>
-            <input type="number" id="metrosCuadrados" th:field="*{metrosCuadrados}">
+        <label for="metrosCuadrados">Metros cuadrados</label>
+        <input type="number" id="metrosCuadrados" th:field="*{metrosCuadrados}">
 
-            <label for="descripcion">Descripción</label>
-            <textarea id="descripcion" th:field="*{descripcion}" rows="5"></textarea>
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" th:field="*{descripcion}" rows="5"></textarea>
 
-            <label>
-                <input type="checkbox" th:field="*{disponible}"> Disponible
-            </label>
+        <label>
+            <input type="checkbox" th:field="*{disponible}"> Disponible
+        </label>
 
-            <label for="archivo">Foto de portada (JPG o PNG, hasta 5 MB)</label>
+        <label for="archivo">Foto de portada (JPG o PNG, hasta 5 MB)</label>
 
-            <img class="foto-actual" th:if="*{foto != null}" th:src="@{/fotos/{nombre}(nombre=*{foto})}" alt="Foto actual">
-            <input type="file" id="archivo" name="archivo" accept="image/png, image/jpeg">
+        <img class="foto-actual" th:if="*{foto != null}" th:src="@{/fotos/{nombre}(nombre=*{foto})}" alt="Foto actual">
+        <input type="file" id="archivo" name="archivo" accept="image/png, image/jpeg">
 
-            <button type="submit">Guardar</button>
-        </form>
+        <button type="submit">Guardar</button>
+    </form>
 
-        <p><a th:href="@{/gestion/propiedades}">Volver</a></p>
-    </main>
+    <p><a th:href="@{/gestion/propiedades}">Volver</a></p>
+</main>
 
-    <footer th:replace="~{plantilla :: footer}"></footer>
+<footer th:replace="~{plantilla :: footer}"></footer>
 
 </body>
 </html>
