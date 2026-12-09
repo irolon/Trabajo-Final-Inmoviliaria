@@ -250,6 +250,10 @@ footer {
     color: #1e8449;
 }
 
+input, select, textarea, button {
+    font: inherit;
+}
+
 @media (max-width: 600px) {
     header {
         display: block;
@@ -272,5 +276,14 @@ footer {
     .tabla {
         display: block;
         overflow-x: auto;
+    }
+    .filtros select {
+        display: block;
+        width: 100%;
+        margin: 5px 0 10px 0;
+    }
+
+    .tarjeta {
+        width: 100%;
     }
 }
