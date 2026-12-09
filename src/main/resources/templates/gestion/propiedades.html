@@ -39,6 +39,12 @@
                 </td>
             </tr>
         </table>
+
+        <div class="paginacion" th:if="${page > 0 or haySiguiente}">
+            <a th:if="${page > 0}" th:href="@{/gestion/propiedades(page=${page - 1})}">Anterior</a>
+            <span th:text="'Página ' + ${page + 1}"></span>
+            <a th:if="${haySiguiente}" th:href="@{/gestion/propiedades(page=${page + 1})}">Siguiente</a>
+        </div>
     </main>
 
     <footer th:replace="~{plantilla :: footer}"></footer>

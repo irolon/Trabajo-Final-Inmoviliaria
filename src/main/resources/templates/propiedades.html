@@ -3,27 +3,51 @@
 <head th:replace="~{plantilla :: head('Propiedades')}"></head>
 <body>
 
-    <header th:replace="~{plantilla :: header}"></header>
+<header th:replace="~{plantilla :: header}"></header>
 
-    <main>
-        <h1>Propiedades</h1>
+<main>
+    <h1>Propiedades</h1>
 
-        <p th:if="${propiedades.isEmpty()}">No hay propiedades para mostrar.</p>
+    <form class="filtros" th:action="@{/propiedades}" method="get">
+        <label for="operacion">Operación</label>
+        <select id="operacion" name="operacion">
+            <option value="">Todas</option>
+            <option th:each="o : ${T(com.inmobiliaria.inmobiliaria.model.Operacion).values()}"
+                    th:value="${o}" th:text="${o}" th:selected="${o == operacion}"></option>
+        </select>
 
-        <div class="propiedades">
-            <div class="tarjeta" th:each="p : ${propiedades}">
-                <img th:if="${p.foto != null}" th:src="@{/fotos/{nombre}(nombre=${p.foto})}" alt="Foto de la propiedad">
-                <div class="sin-foto" th:if="${p.foto == null}">Sin foto</div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+            <option value="">Todos</option>
+            <option th:each="t : ${T(com.inmobiliaria.inmobiliaria.model.TipoPropiedad).values()}"
+                    th:value="${t}" th:text="${t}" th:selected="${t == tipo}"></option>
+        </select>
 
-                <h3 th:text="${p.direccion}"></h3>
-                <p th:text="${p.tipo + ' en ' + p.operacion}"></p>
-                <p class="precio" th:text="${p.moneda + ' ' + #numbers.formatDecimal(p.precio, 1, 'POINT', 0, 'COMMA')}"></p>
-                <a th:href="@{/propiedades/{id}(id=${p.id})}">Ver más</a>
-            </div>
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <p th:if="${propiedades.isEmpty()}">No hay propiedades para mostrar.</p>
+
+    <div class="propiedades">
+        <div class="tarjeta" th:each="p : ${propiedades}">
+            <img th:if="${p.foto != null}" th:src="@{/fotos/{nombre}(nombre=${p.foto})}" alt="Foto de la propiedad">
+            <div class="sin-foto" th:if="${p.foto == null}">Sin foto</div>
+
+            <h3 th:text="${p.direccion}"></h3>
+            <p th:text="${p.tipo + ' en ' + p.operacion}"></p>
+            <p class="precio" th:text="${p.moneda + ' ' + #numbers.formatDecimal(p.precio, 1, 'POINT', 0, 'COMMA')}"></p>
+            <a th:href="@{/propiedades/{id}(id=${p.id})}">Ver más</a>
         </div>
-    </main>
+    </div>
 
-    <footer th:replace="~{plantilla :: footer}"></footer>
+    <div class="paginacion" th:if="${page > 0 or haySiguiente}">
+        <a th:if="${page > 0}" th:href="@{/propiedades(page=${page - 1}, operacion=${operacion}, tipo=${tipo})}">Anterior</a>
+        <span th:text="'Página ' + ${page + 1}"></span>
+        <a th:if="${haySiguiente}" th:href="@{/propiedades(page=${page + 1}, operacion=${operacion}, tipo=${tipo})}">Siguiente</a>
+    </div>
+</main>
+
+<footer th:replace="~{plantilla :: footer}"></footer>
 
 </body>
 </html>

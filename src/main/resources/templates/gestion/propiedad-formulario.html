@@ -7,7 +7,7 @@
 
 <main>
     <h1 th:text="${propiedad.id == null ? 'Nueva propiedad' : 'Editar propiedad'}"></h1>
-    
+
     <ul class="error" th:if="${errores != null}">
         <li th:each="e : ${errores}" th:text="${e}"></li>
     </ul>
