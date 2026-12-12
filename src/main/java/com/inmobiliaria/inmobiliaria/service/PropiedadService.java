@@ -62,7 +62,11 @@ public class PropiedadService {
     }
 
     public String guardarFoto(MultipartFile archivo) throws IOException {
-        String nombre = archivo.getOriginalFilename();
+        String extension = ".jpg";
+        if ("image/png".equals(archivo.getContentType())) {
+            extension = ".png";
+        }
+        String nombre = System.currentTimeMillis() + extension;
 
         Path carpeta = Paths.get("subidas/fotos");
         Files.createDirectories(carpeta);
