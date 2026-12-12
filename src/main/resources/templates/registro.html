@@ -6,22 +6,23 @@
     <header th:replace="~{plantilla :: header}"></header>
 
     <main>
-        <h1>Crear cuenta</h1>
+        <div class="caja-form">
+            <h1>Crear cuenta</h1>
 
-        <p class="error" th:if="${error}" th:text="${error}"></p>
+            <p class="error" th:if="${error}" th:text="${error}"></p>
 
-        <form class="formulario" th:action="@{/registro}" method="post">
-            <label for="username">Usuario</label>
+            <form class="formulario" th:action="@{/registro}" method="post">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" th:value="${username}" maxlength="50" required>
 
-            <input type="text" id="username" name="username" th:value="${username}" maxlength="50" required>
+                <label for="password">Contraseña (entre 6 y 30 caracteres)</label>
+                <input type="password" id="password" name="password" minlength="6" maxlength="30" required>
 
-            <label for="password">Contraseña (entre 6 y 30 caracteres)</label>
-            <input type="password" id="password" name="password" minlength="6" maxlength="30" required>
+                <button type="submit">Registrarme</button>
+            </form>
 
-            <button type="submit">Registrarme</button>
-        </form>
-
-        <p>¿Ya tenés cuenta? <a th:href="@{/login}">Registrate</a></p>
+            <p>¿Ya tenes cuenta? <a th:href="@{/login}">Ingresá</a></p>
+        </div>
     </main>
 
     <footer th:replace="~{plantilla :: footer}"></footer>

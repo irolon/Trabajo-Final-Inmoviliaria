@@ -5,15 +5,18 @@
 
     <header th:replace="~{plantilla :: header}"></header>
 
-    <main>
-        <h1>Bienvenido a Inmobiliaria Urbana</h1>
-        <p>Encontrá casas, departamentos y más, en venta o en alquiler.</p>
+    <div class="portada">
+        <h1>Encontrá tu próximo hogar</h1>
+        <p>Casas, departamentos, PH, locales y terrenos, en venta o en alquiler.</p>
+        <a class="boton" th:href="@{/propiedades}">Ver propiedades</a>
+    </div>
 
+    <main>
         <h2>Propiedades destacadas</h2>
 
         <p th:if="${propiedades.isEmpty()}">Todavía no hay propiedades cargadas.</p>
 
-        <div class="propiedades">
+        <div class="propiedades destacadas">
             <div class="tarjeta" th:each="p : ${propiedades}">
                 <img th:if="${p.foto != null}" th:src="@{/fotos/{nombre}(nombre=${p.foto})}" alt="Foto de la propiedad">
                 <div class="sin-foto" th:if="${p.foto == null}">Sin foto</div>
@@ -25,7 +28,7 @@
             </div>
         </div>
 
-        <p><a th:href="@{/propiedades}">Ver todas las propiedades</a></p>
+        <p class="ver-todas"><a class="boton" th:href="@{/propiedades}">Ver todas las propiedades</a></p>
     </main>
 
     <footer th:replace="~{plantilla :: footer}"></footer>

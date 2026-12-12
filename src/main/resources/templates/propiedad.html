@@ -40,12 +40,14 @@
         </form>
     </div>
 
-    <p sec:authorize="isAnonymous()">
-        Para consultar por esta propiedad tenés que <a th:href="@{/login}">ingresar</a>
-        o <a th:href="@{/registro}">registrarte</a>.
-    </p>
+    <div class="aviso" sec:authorize="isAnonymous()">
+        <h2>¿Te interesa esta propiedad?</h2>
+        <p>Para enviar una consulta tenés que ingresar con tu cuenta o registrarte.</p>
+        <a class="boton" th:href="@{/login}">Ingresar</a>
+        <a class="boton boton-claro" th:href="@{/registro}">Registrarse</a>
+    </div>
 
-    <p><a th:href="@{/propiedades}">Volver a las propiedades</a></p>
+    <a class="volver" th:href="@{/propiedades}"><i class="bi bi-arrow-left"></i> Volver a las propiedades</a>
 </main>
 
 <footer th:replace="~{plantilla :: footer}"></footer>

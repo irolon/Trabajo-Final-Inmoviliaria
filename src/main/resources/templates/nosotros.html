@@ -6,10 +6,32 @@
     <header th:replace="~{plantilla :: header}"></header>
 
     <main>
-        <h1>Quiénes somos</h1>
+        <div class="nosotros">
+            <img th:src="@{/img/nosotros.jpg}" alt="Oficina de Inmobiliaria Urbana">
+            <div>
+                <h1>Quiénes somos</h1>
+                <p>En Inmobiliaria Urbana te ayudamos a encontrar tu próxima casa o departamento, ya sea para comprar o para alquilar.</p>
+                <p>Empezamos en 2015 con una pequeña oficina en Ramos Mejía y hoy trabajamos con propiedades en CABA y en todo el Gran Buenos Aires.</p>
+                <p>Nuestros agentes publican las propiedades disponibles y responden las consultas de los clientes lo antes posible.</p>
+            </div>
+        </div>
 
-        <p>En Inmobiliaria Urbana te ayudamos a encontrar tu próxima casa o departamento, ya sea para comprar o para alquilar.</p>
-        <p>Nuestros agentes publican las propiedades disponibles y responden las consultas de los clientes lo antes posible.</p>
+        <h2 class="titulo-centro">Qué hacemos</h2>
+
+        <div class="servicios">
+            <div class="servicio">
+                <h3>Venta</h3>
+                <p>Te acompañamos en todo el proceso, desde la primera visita hasta la firma de la escritura.</p>
+            </div>
+            <div class="servicio">
+                <h3>Alquiler</h3>
+                <p>Buscamos el lugar que se adapte a lo que necesitás y te ayudamos con el contrato.</p>
+            </div>
+            <div class="servicio">
+                <h3>Tasaciones</h3>
+                <p>Si querés vender o alquilar tu propiedad, te decimos cuánto vale sin costo.</p>
+            </div>
+        </div>
     </main>
 
     <footer th:replace="~{plantilla :: footer}"></footer>
