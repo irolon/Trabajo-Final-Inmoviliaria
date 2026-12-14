@@ -19,9 +19,9 @@ public class InfoInicial {
 
     @PostConstruct
     public void cargarUsuarios() {
-        crearUsuario("admin", "CLAVE_ADMIN", Rol.ADMIN);
-        crearUsuario("agente", "CLAVE_AGENTE", Rol.AGENTE);
-        crearUsuario("cliente", "CLAVE_CLIENTE", Rol.CLIENTE);
+        crearUsuario("admin", "123456789", Rol.ADMIN);
+        crearUsuario("agente", "123456789", Rol.AGENTE);
+        crearUsuario("cliente", "123456789", Rol.CLIENTE);
     }
 
     // Crea el usuario solo si todavía no existe
